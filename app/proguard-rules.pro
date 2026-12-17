@@ -1,0 +1,2 @@
+-keep class com.winlator.launcher.AlarmReceiver { *; }
+-keep class com.winlator.launcher.BootReceiver { *; }
