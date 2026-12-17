@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winlator</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="boot" class="screen">
+    <div class="mark" aria-hidden="true"></div>
+    <div class="spinner"></div>
+    <p id="boot-label">Starting Winlator</p>
+  </div>
+  <div id="lock" class="screen hidden">
+    <div class="lock-clock" id="lock-clock"></div>
+    <div class="lock-date" id="lock-date"></div>
+    <div class="avatar" id="lock-avatar">U</div>
+    <div id="lock-name">User</div>
+    <button id="sign-in" type="button">Sign in</button>
+    <div id="pin-box" class="hidden">
+      <input id="pin-input" type="password" inputmode="numeric" placeholder="PIN" autocomplete="off">
+      <button id="pin-ok" type="button">OK</button>
+      <p id="pin-error" class="error"></p>
+    </div>
+  </div>
+  <div id="shell" class="hidden">
+    <div id="wallpaper"></div>
+    <div id="night"></div>
+    <div id="icons"></div>
+    <div id="stickies"></div>
+    <div id="windows"></div>
+    <div id="widgets" class="panel hidden"></div>
+    <div id="start" class="panel hidden"></div>
+    <div id="search" class="panel hidden"></div>
+    <div id="action" class="panel hidden"></div>
+    <div id="taskview" class="hidden"></div>
+    <footer id="taskbar">
+      <div id="task-apps"></div>
+      <div id="tray">
+        <button id="tray-net" type="button" title="Network">Net</button>
+        <button id="tray-clock" type="button"></button>
+        <button id="show-desktop" type="button" title="Show desktop"></button>
+      </div>
+    </footer>
+    <div id="banner" class="hidden"></div>
+    <div id="runbox" class="hidden">
+      <form id="runform">
+        <h2>Run</h2>
+        <p>Type the name of a program, folder, or web page.</p>
+        <input id="run-text" placeholder="notepad">
+        <div class="row end">
+          <button type="button" id="run-cancel">Cancel</button>
+          <button type="submit">OK</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

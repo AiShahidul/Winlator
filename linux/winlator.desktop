@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Winlator
+Comment=Windows 11-style desktop shell
+Exec=sh -c 'exec "$(dirname "$0")/winlator.sh"' %k
+Icon=computer
+Terminal=false
+Categories=Utility;
+StartupNotify=true

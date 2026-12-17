@@ -1,0 +1,99 @@
+:root {
+  --accent: #0067c0;
+  --text: #1a1a1a;
+  --muted: #5c5c5c;
+  --mica: rgba(243, 243, 243, 0.92);
+  --card: #fbfbfb;
+  --stroke: rgba(0, 0, 0, 0.12);
+  --hover: rgba(0, 0, 0, 0.06);
+  --danger: #c42b1c;
+  --taskbar: 48px;
+  font-family: "Segoe UI", "Noto Sans", sans-serif;
+}
+body.dark {
+  --text: #fff;
+  --muted: rgba(255, 255, 255, 0.72);
+  --mica: rgba(32, 32, 32, 0.9);
+  --card: #2c2c2c;
+  --stroke: rgba(255, 255, 255, 0.12);
+  --hover: rgba(255, 255, 255, 0.08);
+  --danger: #ff6b63;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #071428; color: var(--text); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.hidden { display: none !important; }
+.screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
+#boot, #lock { background: radial-gradient(circle at 20% 20%, #5b2a86, transparent 40%), radial-gradient(circle at 80% 70%, #7ec8f0, transparent 42%), linear-gradient(135deg, #0b3a86, #e56baa); }
+.mark { width: 72px; height: 72px; background:
+  linear-gradient(#fff, #fff) 0 0 / 32px 32px no-repeat,
+  linear-gradient(#fff, #fff) 40px 0 / 32px 32px no-repeat,
+  linear-gradient(#fff, #fff) 0 40px / 32px 32px no-repeat,
+  linear-gradient(#fff, #fff) 40px 40px / 32px 32px no-repeat;
+  border-radius: 6px; }
+.spinner { width: 28px; height: 28px; margin-top: 28px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.lock-clock { font-size: 72px; font-weight: 300; }
+.lock-date { font-size: 18px; margin-bottom: 48px; }
+.avatar { width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,.2); display: grid; place-items: center; font-size: 28px; }
+#sign-in, #pin-ok, .textbtn, .primary { background: transparent; border: 0; color: #fff; padding: 8px 14px; border-radius: 4px; }
+#shell .textbtn, #shell .primary { color: var(--accent); }
+.primary { background: var(--accent); color: #fff !important; border-radius: 4px; }
+.error { color: #ffb4ab; min-height: 1.2em; }
+#shell { position: fixed; inset: 0; }
+#wallpaper { position: absolute; inset: 0; background: radial-gradient(circle at 18% 28%, rgba(229,107,170,.55), transparent 36%), radial-gradient(circle at 82% 72%, rgba(126,200,240,.45), transparent 40%), linear-gradient(135deg, #0b3a86, #5b2a86 55%, #7ec8f0); }
+#wallpaper.w1 { background: radial-gradient(circle at 30% 40%, #f2c14e, transparent 30%), linear-gradient(135deg, #3a1d6e, #e36b4a); }
+#wallpaper.w2 { background: radial-gradient(circle at 70% 30%, #1e4d8c, transparent 40%), linear-gradient(#070b16, #13284a); }
+#wallpaper.w3 { background: radial-gradient(circle at 20% 70%, #1fa2a0, transparent 35%), linear-gradient(160deg, #04241c, #08324a); }
+#wallpaper.w4 { background: linear-gradient(160deg, #123a5f, #8fcbd6); }
+#night { position: absolute; inset: 0; background: #ff9a3c; pointer-events: none; opacity: 0; }
+#icons { position: absolute; inset: 12px 12px var(--taskbar) 12px; display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; gap: 6px; }
+.icon { width: 96px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: #fff; text-shadow: 0 1px 3px #000; padding: 8px 4px; text-align: center; }
+.icon strong { display: block; font-weight: 400; font-size: 12px; margin-top: 6px; }
+.icon.sel { background: rgba(0, 103, 192, .35); border-color: rgba(255,255,255,.7); }
+.glyph { width: 36px; height: 36px; margin: 0 auto; border-radius: 8px; display: grid; place-items: center; font-size: 18px; }
+#windows { position: absolute; inset: 0 0 var(--taskbar) 0; pointer-events: none; }
+.window { position: absolute; min-width: 320px; min-height: 220px; background: var(--card); border: 1px solid var(--stroke); border-radius: 8px; box-shadow: 0 12px 40px rgba(0,0,0,.28); display: flex; flex-direction: column; overflow: hidden; pointer-events: auto; }
+.window.max { inset: 0; width: auto !important; height: auto !important; border-radius: 0; }
+.titlebar { height: 36px; display: flex; align-items: center; gap: 8px; padding-left: 10px; background: var(--mica); user-select: none; }
+.titlebar span { flex: 1; font-size: 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.titlebar button { width: 46px; height: 36px; border: 0; background: transparent; }
+.titlebar button:hover { background: var(--hover); }
+.titlebar .close:hover { background: var(--danger); color: #fff; }
+.body { flex: 1; min-height: 0; overflow: auto; padding: 12px; background: var(--card); }
+.panel { position: absolute; bottom: calc(var(--taskbar) + 8px); background: var(--mica); border: 1px solid var(--stroke); border-radius: 8px; box-shadow: 0 16px 50px rgba(0,0,0,.28); z-index: 30; }
+#start, #search { left: 50%; transform: translateX(-50%); width: min(640px, 96vw); height: min(560px, 78vh); display: flex; flex-direction: column; padding: 12px; }
+#widgets { left: 12px; width: min(380px, 94vw); max-height: 78vh; overflow: auto; padding: 16px; }
+#action { right: 12px; width: 340px; max-height: 78vh; overflow: auto; padding: 12px; }
+#taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: var(--taskbar); display: flex; align-items: center; background: var(--mica); border-top: 1px solid var(--stroke); z-index: 40; }
+#task-apps { flex: 1; display: flex; justify-content: center; align-items: center; gap: 2px; }
+#tray { display: flex; align-items: center; }
+#task-apps button, #tray button { height: 40px; min-width: 40px; border: 0; background: transparent; border-radius: 4px; color: var(--text); }
+#task-apps button.on { background: var(--hover); box-shadow: inset 0 -3px 0 var(--accent); }
+#show-desktop { width: 8px; min-width: 8px; border-left: 1px solid var(--stroke); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; overflow: auto; }
+.card { background: var(--card); border: 1px solid var(--stroke); border-radius: 8px; padding: 12px; margin: 8px 0; }
+input[type="text"], input[type="password"], input[type="search"], textarea, select {
+  width: 100%; background: var(--card); border: 1px solid var(--stroke); border-radius: 4px; padding: 8px 10px;
+}
+textarea { min-height: 180px; resize: vertical; }
+.row { display: flex; gap: 8px; align-items: center; }
+.row.end { justify-content: flex-end; }
+.list button, .linkrow { width: 100%; text-align: left; background: transparent; border: 0; padding: 8px; border-radius: 4px; }
+.list button:hover, .linkrow:hover, .icon:hover { background: var(--hover); }
+#banner { position: absolute; right: 12px; bottom: calc(var(--taskbar) + 12px); width: 300px; background: var(--mica); border: 1px solid var(--stroke); border-radius: 8px; padding: 12px; z-index: 35; }
+#runbox { position: absolute; inset: 0; background: rgba(0,0,0,.28); display: grid; place-items: center; z-index: 50; }
+#runform { width: min(420px, 92vw); background: var(--card); border-radius: 8px; padding: 16px; }
+#taskview { position: absolute; inset: 0 0 var(--taskbar) 0; background: rgba(0,0,0,.45); z-index: 25; padding: 16px; display: flex; gap: 12px; align-content: flex-start; flex-wrap: wrap; }
+.calc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.calc button { height: 42px; border: 0; border-radius: 6px; background: var(--hover); }
+.calc button.eq { background: var(--accent); color: #fff; }
+.muted { color: var(--muted); font-size: 13px; }
+h1, h2, h3 { font-weight: 500; margin: 0 0 8px; }
+table { width: 100%; border-collapse: collapse; }
+td { padding: 6px 4px; border-bottom: 1px solid var(--stroke); }
+.swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; }
+canvas.paint { width: 100%; height: 280px; background: #fff; border: 1px solid var(--stroke); touch-action: none; }
+.term { background: #0c0c0c; color: #ccc; font-family: Consolas, monospace; min-height: 220px; white-space: pre-wrap; padding: 8px; }
+kbd { font-family: Consolas, monospace; }

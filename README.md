@@ -1,8 +1,30 @@
 # Winlator
 
-Winlator is a Windows 11-style launcher for Android. It gives the phone a desktop shell: boot and lock screens, a taskbar, Start menu, search, widgets, quick settings, virtual desktops, and resizable windows.
+Winlator is a Windows 11-style desktop shell for Android, Linux, Windows, and macOS. The same shell also opens in a browser on ChromeOS and other systems.
 
 It is an independent app. It is not Windows, it does not include Windows, and it is not affiliated with Microsoft. It is also not the Wine-based app that shares this name.
+
+## Run on Linux
+
+From this folder:
+
+```bash
+./linux/winlator.sh
+```
+
+That opens the desktop in Chrome, Chromium, Edge, Brave, or Firefox. You can also open `desktop/index.html` directly.
+
+## Run on Windows
+
+Double-click `windows/Winlator.bat`. It opens the desktop in Edge or Chrome.
+
+## Run on macOS
+
+Double-click `macos/Winlator.command`, or open `desktop/index.html`.
+
+## Android
+
+The phone build is a separate launcher. Install the APK, then open Winlator or choose it as the Home app.
 
 ## What you can do
 
